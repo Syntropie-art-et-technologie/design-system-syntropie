@@ -1,0 +1,52 @@
+/* ==========================================================================
+   Syntropie — Design Tokens
+   Source unique des valeurs : couleurs, typographies, espacements, rayons.
+   Changer une valeur ici la change partout où le système est utilisé.
+   ========================================================================== */
+:root {
+  /* Couleurs — l'univers Syntropie : noir profond et bleus vibrants */
+  --syn-noir:        #02040a;
+  --syn-nuit:        #060d1f;
+  --syn-surface:     #0a1526;
+  --syn-surface-2:   #0f1e38;
+  --syn-bleu:        #2563eb;
+  --syn-bleu-clair:  #60a5fa;
+  --syn-bleu-pale:   #93c5fd;
+  --syn-texte:       #e8eef7;
+  --syn-texte-doux:  #8fa3c0;
+  --syn-ligne:       rgba(96, 165, 250, 0.25);
+  --syn-succes:      #34d399;
+  --syn-alerte:      #fbbf24;
+  --syn-danger:      #f87171;
+
+  /* Typographies */
+  --syn-font-display: Georgia, "Times New Roman", serif;
+  --syn-font-texte:   "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --syn-font-mono:    "SF Mono", "Cascadia Code", Consolas, monospace;
+  --syn-taille-xs:  0.75rem;
+  --syn-taille-sm:  0.875rem;
+  --syn-taille-md:  1rem;
+  --syn-taille-lg:  1.25rem;
+  --syn-taille-xl:  1.75rem;
+  --syn-taille-2xl: 2.5rem;
+  --syn-interligne: 1.55;
+
+  /* Espacements — échelle de 4 px */
+  --syn-espace-1: 0.25rem;
+  --syn-espace-2: 0.5rem;
+  --syn-espace-3: 0.75rem;
+  --syn-espace-4: 1rem;
+  --syn-espace-6: 1.5rem;
+  --syn-espace-8: 2rem;
+  --syn-espace-12: 3rem;
+
+  /* Rayons et ombres */
+  --syn-rayon-sm: 6px;
+  --syn-rayon-md: 10px;
+  --syn-rayon-lg: 16px;
+  --syn-ombre: 0 12px 32px rgba(0, 0, 0, 0.45);
+  --syn-halo: 0 0 0 3px rgba(96, 165, 250, 0.35);
+
+  /* Mouvement */
+  --syn-transition: 160ms ease;
+}

@@ -1,0 +1,144 @@
+/* ==========================================================================
+   Syntropie — Composants
+   Chaque composant ne consomme que les tokens de tokens.css.
+   Préfixe de classe : .syn-
+   ========================================================================== */
+@import url("tokens.css");
+
+.syn-base {
+  background: var(--syn-noir);
+  color: var(--syn-texte);
+  font-family: var(--syn-font-texte);
+  line-height: var(--syn-interligne);
+}
+
+/* — 1 · Boutons ———————————————————————————————————————————————— */
+.syn-btn {
+  display: inline-flex; align-items: center; gap: var(--syn-espace-2);
+  font: 600 var(--syn-taille-sm)/1 var(--syn-font-texte);
+  padding: 0.7rem 1.2rem; border-radius: var(--syn-rayon-md);
+  border: 1px solid transparent; cursor: pointer;
+  transition: all var(--syn-transition); text-decoration: none;
+}
+.syn-btn--primaire { background: var(--syn-bleu); color: #fff; }
+.syn-btn--primaire:hover { background: var(--syn-bleu-clair); color: var(--syn-noir); }
+.syn-btn--fantome {
+  background: transparent; color: var(--syn-bleu-pale);
+  border-color: var(--syn-ligne);
+}
+.syn-btn--fantome:hover { border-color: var(--syn-bleu-clair); color: var(--syn-texte); }
+.syn-btn--petit { padding: 0.45rem 0.8rem; font-size: var(--syn-taille-xs); }
+.syn-btn:focus-visible { outline: none; box-shadow: var(--syn-halo); }
+
+/* — 2 · Badges ————————————————————————————————————————————————— */
+.syn-badge {
+  display: inline-block; font-size: var(--syn-taille-xs); font-weight: 600;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  padding: 0.28rem 0.6rem; border-radius: 999px;
+  background: var(--syn-surface-2); color: var(--syn-bleu-pale);
+  border: 1px solid var(--syn-ligne);
+}
+.syn-badge--plein { background: var(--syn-bleu); color: #fff; border-color: transparent; }
+.syn-badge--succes { color: var(--syn-succes); border-color: rgba(52, 211, 153, 0.4); }
+
+/* — 3 · Cartes ————————————————————————————————————————————————— */
+.syn-carte {
+  background: var(--syn-surface); border: 1px solid var(--syn-ligne);
+  border-radius: var(--syn-rayon-lg); padding: var(--syn-espace-6);
+  transition: border-color var(--syn-transition), transform var(--syn-transition);
+}
+.syn-carte:hover { border-color: var(--syn-bleu-clair); transform: translateY(-2px); }
+.syn-carte__titre {
+  font-family: var(--syn-font-display); font-size: var(--syn-taille-lg);
+  margin: 0 0 var(--syn-espace-2);
+}
+.syn-carte__texte { color: var(--syn-texte-doux); font-size: var(--syn-taille-sm); margin: 0; }
+
+/* — 4 · Formulaires ———————————————————————————————————————————— */
+.syn-champ { display: block; margin-bottom: var(--syn-espace-4); }
+.syn-champ__label {
+  display: block; font-size: var(--syn-taille-xs); font-weight: 600;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--syn-texte-doux); margin-bottom: var(--syn-espace-2);
+}
+.syn-champ__saisie, .syn-champ__zone, .syn-champ__choix {
+  width: 100%; background: var(--syn-nuit); color: var(--syn-texte);
+  border: 1px solid var(--syn-ligne); border-radius: var(--syn-rayon-md);
+  padding: 0.65rem 0.85rem; font: inherit; font-size: var(--syn-taille-sm);
+}
+.syn-champ__saisie:focus, .syn-champ__zone:focus, .syn-champ__choix:focus {
+  outline: none; border-color: var(--syn-bleu-clair); box-shadow: var(--syn-halo);
+}
+
+/* — 5 · Navigation ———————————————————————————————————————————— */
+.syn-nav {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: var(--syn-espace-6); padding: var(--syn-espace-4) var(--syn-espace-6);
+  background: rgba(6, 13, 31, 0.9); border-bottom: 1px solid var(--syn-ligne);
+}
+.syn-nav__logo {
+  font-weight: 700; letter-spacing: 0.16em; color: var(--syn-texte);
+  text-decoration: none; font-size: var(--syn-taille-sm);
+}
+.syn-nav__liens { display: flex; gap: var(--syn-espace-6); list-style: none; margin: 0; padding: 0; }
+.syn-nav__liens a {
+  color: var(--syn-texte-doux); text-decoration: none; font-size: var(--syn-taille-sm);
+  transition: color var(--syn-transition);
+}
+.syn-nav__liens a:hover, .syn-nav__liens a[aria-current="page"] { color: var(--syn-bleu-pale); }
+.syn-nav__burger {
+  display: none; background: none; border: 1px solid var(--syn-ligne);
+  border-radius: var(--syn-rayon-sm); color: var(--syn-texte);
+  padding: 0.4rem 0.7rem; cursor: pointer; font: inherit;
+}
+@media (max-width: 720px) {
+  .syn-nav__liens { display: none; }
+  .syn-nav__liens.ouvert { display: flex; flex-direction: column; gap: var(--syn-espace-3); }
+  .syn-nav__burger { display: block; }
+  .syn-nav { flex-wrap: wrap; }
+}
+
+/* — 6 · Alertes ———————————————————————————————————————————————— */
+.syn-alerte {
+  border: 1px solid var(--syn-ligne); border-left: 3px solid var(--syn-bleu);
+  background: var(--syn-surface); border-radius: var(--syn-rayon-md);
+  padding: var(--syn-espace-4) var(--syn-espace-6); font-size: var(--syn-taille-sm);
+}
+.syn-alerte--succes { border-left-color: var(--syn-succes); }
+.syn-alerte--attention { border-left-color: var(--syn-alerte); }
+
+/* — 7 · Onglets ———————————————————————————————————————————————— */
+.syn-onglets__barre { display: flex; gap: var(--syn-espace-2); border-bottom: 1px solid var(--syn-ligne); }
+.syn-onglets__bouton {
+  background: none; border: none; cursor: pointer; font: inherit;
+  color: var(--syn-texte-doux); font-size: var(--syn-taille-sm); font-weight: 600;
+  padding: 0.6rem 1rem; border-bottom: 2px solid transparent; margin-bottom: -1px;
+}
+.syn-onglets__bouton[aria-selected="true"] { color: var(--syn-bleu-pale); border-bottom-color: var(--syn-bleu); }
+.syn-onglets__panneau { padding: var(--syn-espace-4) var(--syn-espace-2); font-size: var(--syn-taille-sm); color: var(--syn-texte-doux); }
+
+/* — 8 · Tableaux ——————————————————————————————————————————————— */
+.syn-table { width: 100%; border-collapse: collapse; font-size: var(--syn-taille-sm); }
+.syn-table th, .syn-table td {
+  border: 1px solid var(--syn-ligne); padding: 0.6rem 0.9rem; text-align: left;
+}
+.syn-table th { color: var(--syn-bleu-pale); font-weight: 600; background: var(--syn-nuit); }
+.syn-table tr:hover td { background: var(--syn-surface); }
+
+/* — 9 · Pagination ————————————————————————————————————————————— */
+.syn-pagination { display: flex; gap: var(--syn-espace-2); list-style: none; margin: 0; padding: 0; }
+.syn-pagination a {
+  display: block; padding: 0.45rem 0.8rem; border: 1px solid var(--syn-ligne);
+  border-radius: var(--syn-rayon-sm); color: var(--syn-texte-doux);
+  text-decoration: none; font-size: var(--syn-taille-sm);
+}
+.syn-pagination a:hover { color: var(--syn-texte); border-color: var(--syn-bleu-clair); }
+.syn-pagination a[aria-current="page"] { background: var(--syn-bleu); color: #fff; border-color: transparent; }
+
+/* — 10 · Pied de page —————————————————————————————————————————— */
+.syn-pied {
+  border-top: 1px solid var(--syn-ligne); color: var(--syn-texte-doux);
+  font-size: var(--syn-taille-sm); padding: var(--syn-espace-8) var(--syn-espace-6);
+  display: flex; justify-content: space-between; gap: var(--syn-espace-6); flex-wrap: wrap;
+}
+.syn-pied a { color: var(--syn-bleu-pale); text-decoration: none; }

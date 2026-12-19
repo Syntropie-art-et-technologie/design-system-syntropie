@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design System Syntropie — démonstration</title>
+<meta name="description" content="Mini design system Syntropie : tokens et composants en HTML/CSS/JS vanilla. Agence de production et d'ingénierie culturelle, Paris.">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+<style>
+  body{margin:0}
+  .demo{max-width:1060px;margin:0 auto;padding:2.5rem 1.5rem 1rem}
+  .demo h1{font-family:var(--syn-font-display);font-weight:400;font-size:var(--syn-taille-2xl);margin:0 0 .4rem}
+  .demo h1 em{color:var(--syn-bleu-clair)}
+  .demo .intro{color:var(--syn-texte-doux);max-width:640px;margin:0 0 2rem}
+  .demo section{margin:0 0 2.8rem}
+  .demo h2{font-size:var(--syn-taille-lg);border-bottom:1px solid var(--syn-ligne);
+    padding-bottom:.5rem;margin:0 0 1.1rem}
+  .demo h2 span{color:var(--syn-bleu);font-family:var(--syn-font-mono);font-size:var(--syn-taille-sm);margin-right:.6rem}
+  .grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem}
+  .rangee{display:flex;gap:.7rem;flex-wrap:wrap;align-items:center}
+  .pastilles{display:flex;gap:.8rem;flex-wrap:wrap}
+  .pastille{width:104px;border:1px solid var(--syn-ligne);border-radius:var(--syn-rayon-md);
+    overflow:hidden;cursor:pointer;background:var(--syn-surface)}
+  .pastille .teinte{height:52px}
+  .pastille .nom{font-family:var(--syn-font-mono);font-size:11px;padding:.45rem .55rem;color:var(--syn-texte-doux)}
+  .pastille[data-copie]::after{content:attr(data-copie);display:block;font-size:11px;
+    color:var(--syn-succes);padding:0 .55rem .5rem}
+  code{font-family:var(--syn-font-mono);font-size:.85em;color:var(--syn-bleu-pale)}
+  .echelle p{margin:.2rem 0;color:var(--syn-texte-doux)}
+</style>
+</head>
+<body class="syn-base">
+
+<!-- Composant 5 · Navigation -->
+<nav class="syn-nav">
+  <a class="syn-nav__logo" href="#">SYNTROPIE</a>
+  <button class="syn-nav__burger" aria-expanded="false" aria-label="Menu">☰</button>
+  <ul class="syn-nav__liens">
+    <li><a href="#" aria-current="page">Design System</a></li>
+    <li><a href="#">Offres</a></li>
+    <li><a href="#">Œuvres</a></li>
+    <li><a href="#">À propos</a></li>
+    <li><a href="#">Contact</a></li>
+  </ul>
+</nav>
+
+<main class="demo">
+  <h1>Design System <em>Syntropie</em></h1>
+  <p class="intro">Tokens et composants en HTML/CSS/JS vanilla — aucune dépendance.
+    C'est le socle visuel du site de l'agence et de ses démonstrateurs :
+    un noir profond, des bleus vibrants, une typographie qui distingue le titre du texte.
+    Cliquez sur une pastille de couleur pour copier sa variable CSS.</p>
+
+  <section>
+    <h2><span>00</span>Tokens — couleurs</h2>
+    <div class="pastilles">
+      <div class="pastille" data-token="--syn-noir"><div class="teinte" style="background:#02040a"></div><div class="nom">--syn-noir</div></div>
+      <div class="pastille" data-token="--syn-nuit"><div class="teinte" style="background:#060d1f"></div><div class="nom">--syn-nuit</div></div>
+      <div class="pastille" data-token="--syn-surface"><div class="teinte" style="background:#0a1526"></div><div class="nom">--syn-surface</div></div>
+      <div class="pastille" data-token="--syn-bleu"><div class="teinte" style="background:#2563eb"></div><div class="nom">--syn-bleu</div></div>
+      <div class="pastille" data-token="--syn-bleu-clair"><div class="teinte" style="background:#60a5fa"></div><div class="nom">--syn-bleu-clair</div></div>
+      <div class="pastille" data-token="--syn-bleu-pale"><div class="teinte" style="background:#93c5fd"></div><div class="nom">--syn-bleu-pale</div></div>
+      <div class="pastille" data-token="--syn-texte"><div class="teinte" style="background:#e8eef7"></div><div class="nom">--syn-texte</div></div>
+      <div class="pastille" data-token="--syn-texte-doux"><div class="teinte" style="background:#8fa3c0"></div><div class="nom">--syn-texte-doux</div></div>
+    </div>
+  </section>
+
+  <section class="echelle">
+    <h2><span>01</span>Typographie</h2>
+    <p style="font-family:var(--syn-font-display);font-size:var(--syn-taille-2xl);color:var(--syn-texte)">Display 2xl — Georgia, titres et œuvres</p>
+    <p style="font-size:var(--syn-taille-xl)">Texte xl — intertitres</p>
+    <p style="font-size:var(--syn-taille-lg)">Texte lg — introductions</p>
+    <p style="font-size:var(--syn-taille-md)">Texte md — corps de lecture courant, interligne 1,55</p>
+    <p style="font-size:var(--syn-taille-sm)">Texte sm — notes, métadonnées, tableaux</p>
+    <p style="font-size:var(--syn-taille-xs)">Texte xs — labels en capitales espacées</p>
+    <p style="font-family:var(--syn-font-mono)">Mono — code, données, identifiants JCL-2026-001</p>
+  </section>
+
+  <section>
+    <h2><span>02</span>Boutons</h2>
+    <div class="rangee">
+      <a class="syn-btn syn-btn--primaire" href="#">Prendre rendez-vous</a>
+      <a class="syn-btn syn-btn--fantome" href="#">Voir les œuvres</a>
+      <a class="syn-btn syn-btn--primaire syn-btn--petit" href="#">Petit</a>
+      <a class="syn-btn syn-btn--fantome syn-btn--petit" href="#">Petit fantôme</a>
+    </div>
+  </section>
+
+  <section>
+    <h2><span>03</span>Badges</h2>
+    <div class="rangee">
+      <span class="syn-badge">Recherche-création</span>
+      <span class="syn-badge syn-badge--plein">Paris</span>
+      <span class="syn-badge syn-badge--succes">Dépôt confirmé</span>
+      <span class="syn-badge">Collection nº 1</span>
+    </div>
+  </section>
+
+  <section>
+    <h2><span>04</span>Cartes</h2>
+    <div class="grille">
+      <article class="syn-carte">
+        <h3 class="syn-carte__titre">Production d'expositions</h3>
+        <p class="syn-carte__texte">Concevoir et produire des expositions où l'art, la science et la technologie se répondent.</p>
+      </article>
+      <article class="syn-carte">
+        <h3 class="syn-carte__titre">Automatisation IA</h3>
+        <p class="syn-carte__texte">Installer pour les structures culturelles le système qui fait fonctionner Syntropie elle-même.</p>
+      </article>
+      <article class="syn-carte">
+        <h3 class="syn-carte__titre">Ingénierie culturelle</h3>
+        <p class="syn-carte__texte">Cartographier un territoire, assembler les partenaires, écrire le dossier qui rend le projet finançable.</p>
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <h2><span>05</span>Formulaires</h2>
+    <form onsubmit="return false">
+      <label class="syn-champ"><span class="syn-champ__label">Structure</span>
+        <input class="syn-champ__saisie" type="text" placeholder="Nom de votre institution"></label>
+      <label class="syn-champ"><span class="syn-champ__label">Type de projet</span>
+        <select class="syn-champ__choix">
+          <option>Exposition</option><option>Automatisation IA</option>
+          <option>Ingénierie culturelle</option><option>Production d'œuvre</option>
+        </select></label>
+      <label class="syn-champ"><span class="syn-champ__label">Message</span>
+        <textarea class="syn-champ__zone" rows="3" placeholder="Décrivez votre projet en quelques lignes"></textarea></label>
+      <button class="syn-btn syn-btn--primaire" type="submit">Envoyer à syntropie.art@gmail.com</button>
+    </form>
+  </section>
+
+  <section>
+    <h2><span>06</span>Alertes</h2>
+    <div class="grille">
+      <div class="syn-alerte">Information — la veille quotidienne a relevé deux réponses nouvelles.</div>
+      <div class="syn-alerte syn-alerte--succes">Succès — proposition transmise au département curatorial.</div>
+      <div class="syn-alerte syn-alerte--attention">Attention — échéance d'appel dans moins de sept jours.</div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span>07</span>Onglets</h2>
+    <div class="syn-onglets">
+      <div class="syn-onglets__barre" role="tablist">
+        <button class="syn-onglets__bouton" role="tab" aria-selected="true" aria-controls="p1" id="t1">Présentation</button>
+        <button class="syn-onglets__bouton" role="tab" aria-selected="false" aria-controls="p2" id="t2">Méthode</button>
+        <button class="syn-onglets__bouton" role="tab" aria-selected="false" aria-controls="p3" id="t3">Capacités</button>
+      </div>
+      <div class="syn-onglets__panneau" role="tabpanel" id="p1" aria-labelledby="t1">Syntropie est une agence de production et d'ingénierie culturelle fondée à Paris par Jackson Cardoso Leite.</div>
+      <div class="syn-onglets__panneau" role="tabpanel" id="p2" aria-labelledby="t2" hidden>La cartographie comme méthode : identifier les acteurs, les sensibilités et les possibilités de coopération d'un territoire.</div>
+      <div class="syn-onglets__panneau" role="tabpanel" id="p3" aria-labelledby="t3" hidden>Creative coding, ingénierie data, agents IA et production d'œuvres en transversalité — démontrés par les projets publics de l'agence.</div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span>08</span>Tableau</h2>
+    <table class="syn-table">
+      <tr><th>Référence</th><th>Œuvre</th><th>Technique</th><th>Statut</th></tr>
+      <tr><td>JCL-2026-001.03</td><td>Résonances Morphiques</td><td>Stylo sur papier</td><td>Original unique</td></tr>
+      <tr><td>JCL-2026-001.09</td><td>Sans titre — champ bleu, cœur rouge</td><td>Dessin</td><td>Collection nº 1</td></tr>
+      <tr><td>JCL-2026-001.04</td><td>Noise</td><td>p5.js, 14 panneaux</td><td>Tirages signés</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <h2><span>09</span>Pagination</h2>
+    <ul class="syn-pagination">
+      <li><a href="#">←</a></li>
+      <li><a href="#" aria-current="page">1</a></li>
+      <li><a href="#">2</a></li>
+      <li><a href="#">3</a></li>
+      <li><a href="#">→</a></li>
+    </ul>
+  </section>
+</main>
+
+<!-- Composant 10 · Pied de page -->
+<footer class="syn-pied">
+  <div><strong style="color:var(--syn-texte);letter-spacing:.14em">SYNTROPIE</strong><br>
+    Agence de production et d'ingénierie culturelle — Paris</div>
+  <div><a href="mailto:syntropie.art@gmail.com">syntropie.art@gmail.com</a><br>
+    <a href="https://syntropie.netlify.app">syntropie.netlify.app</a></div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
